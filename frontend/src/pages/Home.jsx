@@ -32,7 +32,7 @@ function Home({
   return (
     <main className="home-page">
       <section className="home-hero">
-        <h1>Welcome to Evangadi Book Store</h1>
+        <h1>Welcome to My Book Store</h1>
         <p>Discover books that inspire you to learn and grow.</p>
       </section>
 

@@ -1,5 +1,5 @@
 
-export function formatCurrency(amount, currency = "USD") {
+export function formatCurrency(amount, currency = "ETB") {
   const value = Number(amount);
 
   if (!Number.isFinite(value)) {

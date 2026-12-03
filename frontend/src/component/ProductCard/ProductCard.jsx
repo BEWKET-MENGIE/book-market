@@ -1,6 +1,7 @@
 
 import useCart from "../../hooks/useCart";
 import { formatCurrency } from "../../utils/currency";
+import BookCover from "../BookCover/BookCover";
 import "./ProductCard.css";
 
 function ProductCard({
@@ -22,8 +23,6 @@ function ProductCard({
     }
   }
 
-  const imageSrc = book.image || book.imageUrl || book.coverImage;
-
   return (
     <article className="product-card">
       <button
@@ -32,18 +31,7 @@ function ProductCard({
         onClick={() => onViewDetails?.(book)}
         aria-label={`View details for ${book.title}`}
       >
-        {imageSrc ? (
-          <img
-            className="product-card-image"
-            src={imageSrc}
-            alt={`Cover of ${book.title}`}
-            loading="lazy"
-          />
-        ) : (
-          <div className="product-card-image-placeholder">
-            Book cover
-          </div>
-        )}
+        <BookCover book={book} className="product-card-image" />
       </button>
 
       <div className="product-card-content">

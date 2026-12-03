@@ -1,8 +1,8 @@
 
-# Evangadi Book Store
+# My Book Store
 
-A React and Vite bookstore frontend for browsing books, searching the catalog,
-filtering categories, managing a shopping cart, and saving a wishlist.
+A React and Vite storefront for browsing the backend book catalog, checking out,
+and paying through Chapa's hosted checkout.
 
 ## Technologies
 
@@ -54,13 +54,24 @@ npm run dev
 - Login and registration form interfaces
 - Order history interface
 
-## Backend requirements
+## Backend setup
 
-The frontend service layer expects a backend API for books, authentication,
-and orders. Configure the API URL using `VITE_API_URL`.
+The backend API must be running at the URL configured in `VITE_API_URL`.
+In `backend/.env`, set `GOOGLE_BOOKS_API_KEY` from a Google Cloud project where
+the Books API is enabled and has quota. Then seed the catalog from the backend:
 
-Authentication, order creation, and payment processing must be implemented
-and secured on the backend before the application is used for real customers.
+```bash
+cd ../backend
+npm run db:seed
+```
+
+This fetches Google Books metadata and cover URLs, and adds the Amharic and
+English Ethiopian Orthodox Bible editions. Without a configured key, the Bible
+listings are seeded without Google Books covers.
+
+Customers are redirected to Chapa's hosted checkout to choose a payment
+option enabled for the merchant account. Direct CBE or Telebirr integrations
+require separate merchant credentials.
 
 ## Production build
 
@@ -76,5 +87,5 @@ npm run preview
 
 ## Notes
 
-Book records and prices in the sample data are illustrative.
-Replace them with verified catalog information before publishing.
+Prices and stock are managed by the backend catalog. Verify them before
+accepting production orders.

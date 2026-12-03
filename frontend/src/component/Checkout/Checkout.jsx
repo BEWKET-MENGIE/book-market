@@ -95,6 +95,27 @@ function Checkout({ onBack, onSubmitOrder }) {
       </div>
 
       <form onSubmit={handleSubmit} noValidate>
+        <fieldset className="payment-choice">
+          <legend>Payment method</legend>
+          <label>
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="CHAPA"
+              checked
+              readOnly
+            />
+            <span>
+              <strong>Chapa secure checkout</strong>
+              <small>
+                Choose an available option such as Telebirr, CBE, or mobile
+                banking on the next page. Availability depends on your
+                merchant account.
+              </small>
+            </span>
+          </label>
+        </fieldset>
+
         <label htmlFor="checkout-fullName">Full name</label>
         <input
           id="checkout-fullName"

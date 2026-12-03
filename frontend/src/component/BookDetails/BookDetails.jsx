@@ -1,6 +1,7 @@
 
 import useCart from "../../hooks/useCart";
 import { formatCurrency } from "../../utils/currency";
+import BookCover from "../BookCover/BookCover";
 import "./BookDetails.css";
 
 function BookDetails({ book, onBack }) {
@@ -31,7 +32,7 @@ function BookDetails({ book, onBack }) {
 
       <div className="book-details-layout">
         <div className="book-details-image-wrap">
-          <img src={book.image} alt={book.title} />
+          <BookCover book={book} />
         </div>
 
         <div className="book-details-content">
@@ -48,9 +49,13 @@ function BookDetails({ book, onBack }) {
             {formatCurrency(book.price)}
           </p>
 
-          <p className="book-details-description">
-            {book.description}
-          </p>
+          <section
+            className="book-details-description"
+            aria-labelledby="book-description-heading"
+          >
+            <h2 id="book-description-heading">About this book</h2>
+            <p>{book.description}</p>
+          </section>
 
           <p>
             {outOfStock

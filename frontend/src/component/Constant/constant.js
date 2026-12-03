@@ -1,8 +1,8 @@
 
 export const STORE_INFO = {
-  name: "Evangadi Book Store",
-  shortName: "Evangadi",
-  currency: "USD",
+  name: "My Book Store",
+  shortName: "My Book Store",
+  currency: "ETB",
   supportEmail: "support@example.com",
   description: "Discover books that inspire you to learn and grow.",
 };

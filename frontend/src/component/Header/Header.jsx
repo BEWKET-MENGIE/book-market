@@ -16,7 +16,7 @@ function Header() {
         aria-label={`${STORE_INFO.name} home`}
       >
         <span className="store-brand-icon" aria-hidden="true">
-          E
+          M
         </span>
 
         <span>

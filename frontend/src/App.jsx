@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import Header from "./component/Header/Header";
 import Footer from "./component/Footer/Footer";
@@ -14,11 +14,15 @@ import OrderHistory from "./component/OrderHistory/OrderHistory";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 
-import { books } from "./data/books";
 import useCart from "./hooks/useCart";
 import useWishlist from "./hooks/useWishlist";
 import useAuth from "./hooks/useAuth";
-import { createOrder, getMyOrders } from "./services/orderService";
+import {
+  createOrder,
+  getMyOrders,
+  initializeOrderPayment,
+} from "./services/orderService";
+import { getBooks } from "./services/bookService";
 
 import "./App.css";
 
@@ -27,6 +31,9 @@ function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedBook, setSelectedBook] = useState(null);
+  const [books, setBooks] = useState([]);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState("");
   const [orders, setOrders] = useState([]);
   const [orderError, setOrderError] = useState("");
 
@@ -39,6 +46,39 @@ function App() {
   } = useWishlist();
 
   const { user, isAuthenticated, logout } = useAuth();
+
+  useEffect(() => {
+    let active = true;
+
+    getBooks()
+      .then((catalog) => {
+        if (active) {
+          setBooks(catalog);
+          setCatalogError("");
+        }
+      })
+      .catch((error) => {
+        if (active) {
+          setCatalogError(
+            error.message || "Unable to load the book catalog.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setCatalogLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const categories = useMemo(
+    () => [...new Set(books.map((book) => book.category))].sort(),
+    [books],
+  );
 
   const filteredBooks = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
@@ -55,7 +95,7 @@ function App() {
 
       return matchesSearch && matchesCategory;
     });
-  }, [searchTerm, selectedCategory]);
+  }, [books, searchTerm, selectedCategory]);
 
   function openPage(nextPage) {
     setPage(nextPage);
@@ -65,8 +105,8 @@ function App() {
   }
 
   function showBookDetails(book) {
-    setSelectedBook(book);
     openPage("details");
+    setSelectedBook(book);
   }
 
   async function handleLogout() {
@@ -84,18 +124,29 @@ function App() {
       return;
     }
 
+    if (order.items.some((item) => !books.some((book) => book.id === item.id))) {
+      throw new Error(
+        "Your cart contains books from an older catalog. Remove them and add current books before checkout.",
+      );
+    }
+
     // The backend must calculate prices and validate inventory.
     const createdOrder = await createOrder({
       customer: order.customer,
       items: order.items.map((item) => ({
         bookId: item.id,
+        format: item.format,
         quantity: item.quantity,
       })),
     });
 
+    const payment = await initializeOrderPayment(createdOrder.orderNumber);
+    if (!payment.checkoutUrl) {
+      throw new Error("The payment provider did not return a checkout link.");
+    }
+
     clearCart();
-    setOrders((current) => [createdOrder, ...current]);
-    openPage("orders");
+    window.location.assign(payment.checkoutUrl);
   }
 
   async function openOrderHistory() {
@@ -184,12 +235,23 @@ function App() {
               <CategoryFilter
                 value={selectedCategory}
                 onChange={setSelectedCategory}
+                categories={categories}
               />
 
-              {filteredBooks.length === 0 ? (
+              {catalogLoading ? (
+                <p role="status">Loading books…</p>
+              ) : catalogError ? (
+                <p className="app-error" role="alert">
+                  {catalogError}
+                </p>
+              ) : filteredBooks.length === 0 ? (
                 <div className="no-books-found">
                   <h3>No books found</h3>
-                  <p>Try another title, author, or category.</p>
+                  <p>
+                    {books.length === 0
+                      ? "No published books are available yet."
+                      : "Try another title, author, or category."}
+                  </p>
                   <button
                     type="button"
                     onClick={() => {

@@ -3,21 +3,28 @@ const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:3000/api"
 ).replace(/\/+$/, "");
 
+const TOKEN_KEY = "evangadi-book-store-token";
+
 async function request(path, options = {}) {
+  const token = window.localStorage.getItem(TOKEN_KEY);
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
   });
+  const result = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(`Order request failed: ${response.status}`);
+    throw new Error(
+      result.message || `Order request failed: ${response.status}`,
+    );
   }
 
-  return response.json();
+  return result;
 }
 
 export async function createOrder(order) {
@@ -56,4 +63,16 @@ export async function getOrderById(id) {
   }
 
   return request(`/orders/${encodeURIComponent(id)}`);
+}
+
+export async function initializeOrderPayment(orderNumber) {
+  if (!orderNumber) {
+    throw new Error("An order number is required to start payment.");
+  }
+
+  const result = await request(
+    `/payments/orders/${encodeURIComponent(orderNumber)}/initialize`,
+    { method: "POST" },
+  );
+  return result.data ?? result;
 }

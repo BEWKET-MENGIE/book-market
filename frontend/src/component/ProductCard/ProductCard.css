@@ -28,21 +28,7 @@
 }
 
 .product-card-image {
-  display: block;
-  width: 100%;
-  max-width: 160px;
-  height: 210px;
-  object-fit: contain;
-}
-
-.product-card-image-placeholder {
-  display: grid;
-  place-items: center;
-  width: 150px;
-  height: 200px;
-  background: #e2e8f0;
-  color: #64748b;
-  border-radius: 6px;
+  max-width: 100%;
 }
 
 .product-card-content {

@@ -43,7 +43,13 @@ function Wishlist({ onContinueShopping }) {
       <div className="wishlist-grid">
         {wishlistItems.map((book) => (
           <article className="wishlist-card" key={book.id}>
-            <img src={book.image} alt={book.title} />
+            {book.image ? (
+              <img src={book.image} alt={book.title} />
+            ) : (
+              <div className="product-card-image-placeholder">
+                Cover image unavailable
+              </div>
+            )}
 
             <h3>{book.title}</h3>
             <p>{book.author}</p>

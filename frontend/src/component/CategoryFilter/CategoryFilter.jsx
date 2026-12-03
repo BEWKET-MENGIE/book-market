@@ -1,8 +1,9 @@
 
-import { categories } from "../../data/categories";
 import "./CategoryFilter.css";
 
-function CategoryFilter({ value, onChange }) {
+function CategoryFilter({ value, onChange, categories = [] }) {
+  const options = ["All", ...categories];
+
   return (
     <div className="category-filter">
       <label htmlFor="book-category">Browse by category</label>
@@ -12,7 +13,7 @@ function CategoryFilter({ value, onChange }) {
         value={value}
         onChange={(event) => onChange(event.target.value)}
       >
-        {categories.map((category) => (
+        {options.map((category) => (
           <option key={category} value={category}>
             {category}
           </option>

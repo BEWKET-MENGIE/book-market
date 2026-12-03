@@ -41,6 +41,35 @@
   text-decoration: underline;
 }
 
+.footer-social {
+  display: grid;
+  gap: 8px;
+}
+
+.footer-social h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  text-decoration: none;
+}
+
+.social-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: currentColor;
+}
+
+.footer-social a:hover {
+  text-decoration: underline;
+}
+
 .footer-bottom {
   max-width: 1300px;
   margin: 25px auto 0;
