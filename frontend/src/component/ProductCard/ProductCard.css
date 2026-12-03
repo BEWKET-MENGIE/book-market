@@ -1,0 +1,125 @@
+
+.product-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 5%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 10%);
+}
+
+.product-card-image-button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 220px;
+  padding: 20px;
+  border: 0;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.product-card-image {
+  max-width: 100%;
+}
+
+.product-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.product-card-content h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.product-card-author {
+  margin: 0 0 10px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.product-card-price {
+  margin: 8px 0;
+  color: #218838;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.product-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 8px 0 16px;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.product-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.product-card-actions button {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.add-to-cart-button {
+  background: #4caf50;
+  color: white;
+}
+
+.add-to-cart-button:hover {
+  background: #388e3c;
+}
+
+.wishlist-button,
+.details-button {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.product-card-actions button:focus-visible {
+  outline: 2px solid #15803d;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .product-card-image-button {
+    min-height: 190px;
+  }
+
+  .product-card-image {
+    height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card {
+    transition: none;
+  }
+
+  .product-card:hover {
+    transform: none;
+  }
+}
