@@ -46,8 +46,8 @@
 
 .cart-item {
   display: flex;
-  gap: 18px;
-  padding: 18px;
+  gap: 14px;
+  padding: 14px;
   background: white;
   border: 1px solid #e5e7eb;
   border-radius: 10px;
@@ -55,8 +55,8 @@
 
 .cart-item-image {
   flex-shrink: 0;
-  width: 110px;
-  height: 145px;
+  width: 84px;
+  height: 112px;
   object-fit: contain;
   background: #f8fafc;
   border-radius: 6px;
@@ -199,7 +199,7 @@
   }
 
   .cart-item-image {
-    width: 80px;
-    height: 115px;
+    width: 68px;
+    height: 92px;
   }
 }
