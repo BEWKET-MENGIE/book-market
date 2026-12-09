@@ -27,6 +27,31 @@
   font: inherit;
 }
 
+.auth-page .password-field {
+  position: relative;
+}
+
+.auth-page .password-field-input {
+  width: 100%;
+  padding-right: 68px;
+}
+
+.auth-page .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  margin: 0;
+  padding: 6px 8px;
+  transform: translateY(-50%);
+  background: transparent;
+  color: #355a42;
+  font-size: 0.85rem;
+}
+
+.auth-page .password-toggle:hover {
+  background: #eaf1e9;
+}
+
 .auth-page button {
   margin-top: 10px;
   padding: 10px 14px;
