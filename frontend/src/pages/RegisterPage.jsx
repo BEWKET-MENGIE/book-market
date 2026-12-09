@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import useAuth from "../hooks/useAuth";
+import PasswordInput from "../component/PasswordInput/PasswordInput";
 import "./Auth.css";
 function RegisterPage({ onNavigate }) {
   const { register } = useAuth();
@@ -76,28 +77,24 @@ function RegisterPage({ onNavigate }) {
         />
 
         <label htmlFor="register-password">Password</label>
-        <input
+        <PasswordInput
           id="register-password"
           name="password"
-          type="password"
           value={form.password}
           onChange={handleChange}
           autoComplete="new-password"
           minLength={8}
-          required
         />
 
         <label htmlFor="register-confirm-password">
           Confirm password
         </label>
-        <input
+        <PasswordInput
           id="register-confirm-password"
           name="confirmPassword"
-          type="password"
           value={form.confirmPassword}
           onChange={handleChange}
           autoComplete="new-password"
-          required
         />
 
         {error && <p role="alert">{error}</p>}
