@@ -42,12 +42,15 @@
 }
 
 .footer-social {
-  display: grid;
-  gap: 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
 }
 
 .footer-social h3 {
-  margin: 0 0 4px;
+  flex: 0 0 100%;
+  margin: 0;
   font-size: 1rem;
 }
 
@@ -83,5 +86,9 @@
 @media (max-width: 600px) {
   .footer-content {
     flex-direction: column;
+  }
+
+  .footer-social {
+    gap: 12px 16px;
   }
 }

@@ -20,7 +20,7 @@ function Home({
       const matchesSearch =
         book.title.toLowerCase().includes(query) ||
         book.author.toLowerCase().includes(query) ||
-        book.description.toLowerCase().includes(query);
+        (book.description ?? "").toLowerCase().includes(query);
 
       const matchesCategory =
         category === "All" || book.category === category;

@@ -1,20 +1,30 @@
-
 .store-header {
+  position: relative;
+  z-index: 2;
+  padding: 14px max(5%, calc((100% - 1320px) / 2));
+  background: #fffdf8;
+  border-bottom: 1px solid #e8e4d8;
+}
+
+.header-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 18px 5%;
-  background: white;
-  border-bottom: 1px solid #e5e7eb;
+  max-width: 1320px;
+  margin: 0 auto;
 }
 
 .store-brand {
   display: flex;
   align-items: center;
   gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: #173b2a;
-  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
 }
 
 .store-brand-icon {
@@ -22,11 +32,12 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  background: #4caf50;
-  color: white;
+  border-radius: 14px 14px 14px 4px;
+  background: #173b2a;
+  color: #f5d992;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: 1.4rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .store-brand strong,
@@ -40,26 +51,103 @@
 
 .store-brand small {
   margin-top: 4px;
-  color: #64748b;
+  color: #647568;
   font-size: 0.8rem;
 }
 
-.header-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  color: #334155;
-  font-size: 0.9rem;
+.header-greeting {
+  color: #53665a;
+  font-size: 0.88rem;
 }
 
-@media (max-width: 550px) {
+.store-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 1320px;
+  margin: 12px auto 0;
+}
+
+.store-navigation button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #33483a;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.store-navigation button:hover,
+.store-navigation button.is-active {
+  background: #eaf1e9;
+  color: #173b2a;
+}
+
+.store-navigation button.nav-account-action {
+  border-color: #d6e0d4;
+  color: #173b2a;
+}
+
+.store-navigation button.nav-account-action:hover {
+  border-color: #173b2a;
+}
+
+.nav-count {
+  display: inline-grid;
+  min-width: 21px;
+  height: 21px;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #173b2a;
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.store-navigation button:focus-visible,
+.store-brand:focus-visible {
+  outline: 2px solid #b3852e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
   .store-header {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 16px;
+    padding: 12px 16px;
   }
 
-  .header-summary {
-    gap: 12px;
+  .store-navigation {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 0 6px;
+    scrollbar-width: thin;
+  }
+
+  .store-navigation button {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-greeting {
+    max-width: 45%;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-navigation button {
+    transition: none;
   }
 }

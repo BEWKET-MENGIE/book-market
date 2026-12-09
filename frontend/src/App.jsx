@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Header from "./component/Header/Header";
 import Footer from "./component/Footer/Footer";
 import ProductCard from "./component/ProductCard/ProductCard";
+import BookCover from "./component/BookCover/BookCover";
 import SearchBar from "./component/SearchBar/SearchBar";
 import CategoryFilter from "./component/CategoryFilter/CategoryFilter";
 import BookDetails from "./component/BookDetails/BookDetails";
@@ -37,10 +38,9 @@ function App() {
   const [orders, setOrders] = useState([]);
   const [orderError, setOrderError] = useState("");
 
-  const { cartCount, clearCart } = useCart();
+  const { clearCart } = useCart();
 
   const {
-    wishlistCount,
     toggleWishlist,
     isWishlisted,
   } = useWishlist();
@@ -87,7 +87,7 @@ function App() {
       const matchesSearch =
         book.title.toLowerCase().includes(query) ||
         book.author.toLowerCase().includes(query) ||
-        book.description.toLowerCase().includes(query);
+        (book.description ?? "").toLowerCase().includes(query);
 
       const matchesCategory =
         selectedCategory === "All" ||
@@ -170,58 +170,67 @@ function App() {
 
   return (
     <div className="app">
-      <Header />
-
-      <nav className="store-navigation" aria-label="Store navigation">
-        <button type="button" onClick={() => openPage("home")}>
-          Browse Books
-        </button>
-
-        <button type="button" onClick={() => openPage("cart")}>
-          Cart ({cartCount})
-        </button>
-
-        <button type="button" onClick={() => openPage("wishlist")}>
-          Wishlist ({wishlistCount})
-        </button>
-
-        <button type="button" onClick={openOrderHistory}>
-          My Orders
-        </button>
-
-        {isAuthenticated ? (
-          <>
-            <span className="nav-user">
-              {user?.fullName || user?.name || user?.email || "Account"}
-            </span>
-            <button type="button" onClick={handleLogout}>
-              Sign Out
-            </button>
-          </>
-        ) : (
-          <>
-            <button type="button" onClick={() => openPage("login")}>
-              Sign In
-            </button>
-            <button type="button" onClick={() => openPage("register")}>
-              Register
-            </button>
-          </>
-        )}
-      </nav>
+      <Header
+        activePage={page}
+        isAuthenticated={isAuthenticated}
+        user={user}
+        onNavigate={openPage}
+        onOrders={openOrderHistory}
+        onLogout={handleLogout}
+      />
 
       <main className="store-main">
         {page === "home" && (
           <>
             <section className="store-hero">
-              <p className="store-eyebrow">MY BOOK STORE</p>
-              <h1>Discover Your Next Favorite Book</h1>
-              <p>
-                Explore books, discover new ideas, and grow through reading.
-              </p>
+              <div className="hero-copy">
+                <p className="store-eyebrow">A LITTLE MORE WONDER</p>
+                <h1>Find a story that stays with you.</h1>
+                <p>
+                  Thought-provoking reads, fresh perspectives, and new worlds
+                  are waiting in our collection.
+                </p>
+                <button
+                  className="hero-cta"
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById("book-catalog")
+                      ?.scrollIntoView({ behavior: "smooth" })
+                  }
+                >
+                  Explore the collection <span aria-hidden="true">→</span>
+                </button>
+                <div className="hero-note">
+                  <span aria-hidden="true">✦</span> Your next favorite is just
+                  a page away
+                </div>
+              </div>
+
+              {!catalogLoading && books[0] && (
+                <article className="featured-book">
+                  <div className="featured-book-cover">
+                    <BookCover book={books[0]} />
+                  </div>
+                  <div className="featured-book-copy">
+                    <p className="featured-book-label">NEW IN THE COLLECTION</p>
+                    <h2>{books[0].title}</h2>
+                    <p className="featured-book-author">by {books[0].author}</p>
+                    <p className="featured-book-description">
+                      {books[0].description}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => showBookDetails(books[0])}
+                    >
+                      Discover this book <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </article>
+              )}
             </section>
 
-            <section className="catalog-section">
+            <section className="catalog-section" id="book-catalog">
               <div className="catalog-heading">
                 <h2>Our Book Collection</h2>
                 <p>{filteredBooks.length} books found</p>
