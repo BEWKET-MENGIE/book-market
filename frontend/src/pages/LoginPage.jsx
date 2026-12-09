@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import useAuth from "../hooks/useAuth";
+import PasswordInput from "../component/PasswordInput/PasswordInput";
 import "./Auth.css";
 function LoginPage({ onNavigate }) {
   const { login } = useAuth();
@@ -45,13 +46,11 @@ function LoginPage({ onNavigate }) {
         />
 
         <label htmlFor="login-password">Password</label>
-        <input
+        <PasswordInput
           id="login-password"
-          type="password"
           autoComplete="current-password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          required
         />
 
         {error && <p role="alert">{error}</p>}
